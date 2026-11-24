@@ -23,6 +23,8 @@ affect this task; filling templates is separate work.
 | Implementation | `trellis-before-dev`; incremental implementation methods | Small tested slices; no automatic commit or clean-worktree completion requirement |
 | Tests | `tdd`, language-specific TDD guidance | Confirm testing boundaries as required; use actual project fixtures and compatible language APIs |
 | Root-cause diagnosis | `diagnosing-bugs` | Original-symptom feedback loop, minimized reproduction, and regression evidence |
+| CI failure triage | [CI failure triage](ci-failure-triage.md), with `diagnosing-bugs` when needed | Find the first failing step and distinguish matching-runner evidence from local checks |
+| Bulk data change verification | `batch-data-change-verification`, when available | Preview scope, verify retry behavior, and reconcile actual writes under separate authorization |
 | Quality review | `code-review-and-quality` | Checklist only; no independent tool dispatch or implicit reviewer agents |
 | Security | Stack-appropriate security skill | Actual trust boundary and configured stack, not universal JWT/CSRF defaults |
 | Verification | Project `trellis-check`; adapted stack verification guidance | Module-scoped actual commands; preserve configured CI gates; no formatting writes during read-only review |

@@ -15,6 +15,12 @@ current publication state; local files alone do not establish what is published.
 | Prompt Router | Selects and applies a user-maintained prompt template based on the conversation | [personal/prompt-router](personal/prompt-router/SKILL.md) |
 | Word SOP Swimlane | Editable business flowcharts and SOP diagrams, with optional source screenshots | [personal/word-sop-swimlane](personal/word-sop-swimlane/SKILL.md) |
 | PostgreSQL Growth Diagnosis | Cost-aware read-only table growth and retention diagnosis | [personal/postgresql-growth-diagnosis](personal/postgresql-growth-diagnosis/SKILL.md) |
+| Batch Data Change Verification | Verify bulk imports, grants, repairs, and post-commit reconciliation | [personal/batch-data-change-verification](personal/batch-data-change-verification/SKILL.md) |
+| Kubernetes Release Verification | Verify release artifacts, running workloads, and application entrypoints | [personal/kubernetes-release-verification](personal/kubernetes-release-verification/SKILL.md) |
+| Async Integration Diagnosis | Trace jobs and messages through durable outcomes and receipts | [personal/async-integration-diagnosis](personal/async-integration-diagnosis/SKILL.md) |
+| Nacos Effective Config Check | Trace configuration from Nacos to the running service | [personal/nacos-effective-config-check](personal/nacos-effective-config-check/SKILL.md) |
+| FETK BPM Instance Diagnosis | Diagnose approval instance, deployment and workflow version mismatches | [projects/fetk/fetk-bpm-instance-diagnosis](projects/fetk/fetk-bpm-instance-diagnosis/SKILL.md) |
+| IoT Pet Event Diagnosis | Trace pet event attribution, device sharing, and statistics | [projects/iot-admin-cloud/iot-pet-event-diagnosis](projects/iot-admin-cloud/iot-pet-event-diagnosis/SKILL.md) |
 | Nacos Release Preflight | Read-only configuration preflight for IoT-Admin-Cloud | [projects/iot-admin-cloud/nacos-release-preflight](projects/iot-admin-cloud/nacos-release-preflight/SKILL.md) |
 
 Each skill directory includes an entrypoint and resources suited to its scope.
@@ -35,6 +41,9 @@ Copy a selected complete skill directory into an approved discovery location:
   `~/.codex/skills/<skill-name>` when `CODEX_HOME` is unset.
 - IoT-Admin-Cloud skill: `<target-project>/.agents/skills/nacos-release-preflight`,
   following that project's instructions and the host's supported discovery rules.
+- IoT pet event diagnosis: `<IoT-Admin-Cloud>/.agents/skills/iot-pet-event-diagnosis`.
+- FETK BPM skill: `<FETK workspace>/.agents/skills/fetk-bpm-instance-diagnosis`,
+  where the workspace contains the backend and frontend repositories.
 
 Before copying, inspect any existing destination and compare differences. Do not
 overwrite, delete or replace an installed copy implicitly. Keep a recoverable copy

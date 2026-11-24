@@ -43,6 +43,13 @@ actual idempotency mechanism and its scope; a retry button or a lock alone does 
 prove at-most-once effects. Keep unresolved outcomes explicit and distinguish
 unit/concurrency tests from an end-to-end recovery observed in the target runtime.
 
+For transaction-sensitive side effects, mark the durability point and locate each
+cache change, message, or external call before or after it. A local after-commit
+callback can run before a separate global transaction commits. Compare rollback,
+partial failure after commit, process exit between commit and delivery, and
+repeat delivery or compensation when applicable. Verify the durable retry
+mechanism before claiming that the side effect will be recovered.
+
 ## Evidence And Verdict
 
 Use a compact record per material contract:
