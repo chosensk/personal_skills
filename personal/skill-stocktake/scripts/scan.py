@@ -24,12 +24,24 @@ def skill_name(content):
         for line in lines[1:]:
             if line == "---":
                 break
-            match = re.fullmatch(
-                r'''name:\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^#]*?))(?:\s+#.*)?\s*''',
-                line,
-            )
+            match = re.fullmatch(r"name:\s*(.*?)\s*", line)
             if match:
-                return next(value for value in match.groups() if value is not None).strip() or None
+                value = match.group(1)
+                if value.startswith('"'):
+                    try:
+                        value, end = json.JSONDecoder().raw_decode(value)
+                        if not isinstance(value, str) or not re.fullmatch(r"\s*(?:#.*)?", match.group(1)[end:]):
+                            raise ValueError("invalid trailing content")
+                    except ValueError as error:
+                        raise ValueError("unsupported or invalid double-quoted skill name") from error
+                elif value.startswith("'"):
+                    quoted = re.fullmatch(r"'((?:[^']|'')*)'\s*(?:#.*)?", value)
+                    if not quoted:
+                        raise ValueError("invalid single-quoted skill name")
+                    value = quoted.group(1).replace("''", "'")
+                else:
+                    value = "" if value.startswith("#") else re.split(r"\s+#", value, maxsplit=1)[0]
+                return value.strip() or None
     return None
 
 
@@ -155,6 +167,8 @@ def compare(current, previous):
     previous_targets = {root["path"]: root.get("resolved") for root in previous["roots"]}
     for root in current["roots"]:
         target = previous_targets[root["path"]]
+        if target and not root["found"]:
+            raise ValueError(f"scan root unavailable: {root['path']}; restore it before comparing")
         if root["found"] and target and root["resolved"] != target:
             raise ValueError(f"scan root target changed: {root['path']}; take a new baseline")
     before, after = previous["skills"], current["skills"]

@@ -29,6 +29,9 @@ can be invoked. A saved scan can be reused for added, changed and missing
 entrypoints across the same scan and link roots. It tracks entrypoint content only.
 Use paths without `..` components to preserve the spelling of installed aliases.
 If a root link changes target, start a new baseline for that root.
+If a previously present root is unavailable, comparison stops instead of
+reporting its entries as missing. Double-quoted names support JSON-compatible
+escapes; unsupported YAML escapes are reported as inventory errors.
 
 Usage is unknown by default (`null`). To count recorded reads, supply
 `--observations <file.jsonl>` with normalized records containing `tool: Read`,
