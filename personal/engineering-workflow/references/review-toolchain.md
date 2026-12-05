@@ -3,13 +3,13 @@
 ## 1. Resolve Effective Policy
 
 Read the current project's and user's review rules before launching anything.
-This reference does not override them. For example, a mandatory `ocr review`
-policy does not implicitly permit Delegate or fallback; a project that explicitly
-defines Delegate -> native Codex -> gstack uses that chain. If the chain is not
-permitted, report the blocker rather than silently changing policy.
-
-When no controlling policy selects a tool, the personal preferred chain is:
-OCR Delegate -> native Codex CLI -> compatible read-only gstack review -> blocked.
+Under the personal default, attempt OCR model review first and, on failure or
+incomplete coverage, continue through OCR Delegate, native Codex CLI, and a
+compatible read-only gstack review as needed. If all permitted stages fail,
+report blocked. An effective project override may change that chain. A project
+that explicitly requires OCR model review exclusively blocks on failure or
+incomplete coverage. A requirement to try OCR first does not by itself forbid
+fallback under the otherwise applicable policy.
 Check installed command help for version-dependent flags. Never assume a slash
 command is available merely because a directory exists.
 
@@ -25,8 +25,26 @@ Record task background, exact authorized paths, comparison type/base, and conten
 identity before review. Use existing task records; do not create a second tracker.
 Sanitize prompts, paths where sensitive, and tool output before external use.
 
-For a Git worktree, inspect targeted status, unstaged diff, staged diff, ignore
-status, and tracked status. Typical read-only commands (replace paths):
+First establish the review target's worktree from its containing directory,
+not from the shell's current repository. Reuse a result for paths known to be
+in the same worktree. A typical read-only preflight is:
+
+```text
+git -C "target/directory" rev-parse --show-toplevel
+```
+
+- A successful preflight supplies the root for repository-relative file selectors.
+  If a scope crosses repositories, resolve and check each root separately.
+- If Git reports that the directory is outside a repository or worktree, skip
+  status, diff, ignore and tracked-file queries for those paths. Use an allowed
+  current-content method when there is no usable comparison baseline.
+- If Git is missing or fails for another reason (for example access denied or
+  dubious ownership), record the actual reason. Git comparison remains
+  unavailable. Use a permitted current-content method if it can meet the
+  review requirement, otherwise report the affected gate as blocked.
+
+For a confirmed Git worktree, run the appropriate targeted checks from its
+root. Typical read-only commands (replace paths):
 
 ```text
 git status --short -- "path/to/file"
@@ -36,9 +54,8 @@ git check-ignore -v -- "path/to/file"
 git ls-files --error-unmatch -- "path/to/file"
 ```
 
-Interpret expected nonzero results from ignore/tracked checks, not as review
-failures. Outside Git, record the absence of a repository and use authorized
-current-content review. Do not initialize a repository or stage files.
+Interpret expected nonzero results from ignore/tracked checks according to the
+command and its output. Do not initialize a repository or stage files.
 
 Distinguish task-owned tracked changes, ordinary untracked files, ignored files,
 and unrelated edits. Use an available captured baseline for comparison; without
@@ -58,14 +75,24 @@ Tool state is `not_run`, `running`, `completed`, `failed`, or `incomplete`.
 Quality verdict is separately `no_findings`, `changes_required`, `risk_accepted`,
 or `undetermined`. No non-completed tool state implies a clean verdict.
 
-### Strict OCR review policy, when controlling
+### OCR model review, when permitted
 
-Use the installed `ocr review` command with agent-readable output, task background,
-and the required workspace/commit/range mode, as supported by its help. Verify
-actual file coverage, including no-baseline files. If it cannot cover the declared
-scope or fails, report that limitation; do not enter the preferred Delegate chain
-unless effective policy explicitly permits it. This is a separate policy branch,
-not an extra fallback after Delegate.
+Use `ocr review --audience agent` with task background and the installed CLI's
+appropriate workspace/commit/range mode. Before dispatch, verify that its input
+is limited to authorized paths and content, including within files that contain
+unrelated changes. A background instruction alone cannot enforce input scope.
+If the selected mode cannot isolate the authorized content, mark that mode
+unavailable and use only a permitted fallback.
+
+After execution, verify actual coverage and comparison mode for every authorized
+path, including paths without a baseline. Treat failures, timeouts and missing
+coverage as incomplete review evidence, even when the process exits successfully.
+Record the reason and uncovered paths before entering OCR Delegate if effective
+policy permits it. An explicit project prohibition on fallback takes precedence.
+Preserve completed, current file coverage and unresolved findings. Pass only
+uncovered or stale paths to the next permitted stage, with the original scope
+and upstream failure context. Close the gate only when the union of current
+coverage and dispositions satisfies the policy for the full declared scope.
 
 ### OCR Delegate, when permitted
 
@@ -73,8 +100,9 @@ Use `ocr delegate preview` for discovery only. Get rules for exact paths with
 `ocr delegate rule --background "task background and exact scope" "path/to/file"`.
 Use a supported repository option when required. Apply returned rules to each
 in-scope file and inspect the relevant content; rule generation alone is not
-review completion. Report this method as OCR Delegate + executing Agent, not an
-independent model review. If rules/coverage cannot be obtained, record failure.
+review completion. Use the method label `OCR Delegate + 执行 Agent` for paths
+actually examined, and append `（模拟）` in a synthetic evaluation. If rules or
+coverage cannot be obtained, record the failure and the remaining gap.
 
 ### Native Codex, when permitted
 
@@ -148,6 +176,20 @@ user explicitly changes scope; narrowing scope cannot conceal a mandatory gate.
 Report actual method, failed stages and reasons, reviewed content/baseline,
 coverage, findings/dispositions, and unresolved limitations. Zero findings is not
 proof of no defects; no tools available is not permission for unlabelled self-review.
+
+For a mixed-method review, map each completed method to the files it covered in
+the final answer. Use prose for short scopes and a table when it improves clarity.
+For example, if model OCR covers A and Delegate subsequently covers B:
+
+```text
+OCR 模型审查 — A.md（已覆盖）；B.md 未被这一阶段覆盖。
+OCR Delegate + 执行 Agent — B.md（已覆盖，当前内容）。
+```
+
+If Delegate only returns rules, report the scope as uncovered and the gate as
+incomplete or blocked under the effective policy. Verify the final wording
+against the actual evidence before handoff, including the comparison mode and
+any applicable simulation label. Reuse the existing task record.
 
 Use [gate-evidence.md](gate-evidence.md) for the minimal record. Several file-scoped
 review batches can collectively complete coverage when policy allows, their

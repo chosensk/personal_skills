@@ -14,21 +14,22 @@ affect this task; filling templates is separate work.
 
 | Need | Candidate | Compatibility check |
 | --- | --- | --- |
-| Task lifecycle | Project `trellis-start` / `trellis-continue` | Reuse existing task; honor read-only request boundaries |
-| Clarification | `trellis-brainstorm`, `grill-me`, `grill-with-docs` | Only material questions; documentation writes and invoked tools must be permitted |
-| Specifications | Existing OpenSpec workflow or Trellis artifacts | One authority; OpenSpec propose is planning-only when its installed contract says so |
+| Task lifecycle | Existing authoritative task record; project workflow for new tasks | Reuse existing task; honor read-only request boundaries |
+| Clarification | Available `grill-me` or `grill-with-docs`; objective-based clarification when unavailable | Only material questions; documentation writes and invoked tools must be permitted |
+| Specifications | Existing authoritative specification; `openspec-propose` where the project adopts OpenSpec | One authority; honor the installed propose skill's planning boundary |
 | Code retrieval and impact | CodeGraph MCP or CLI, when available | Check freshness, exact file/signature and affected callers; unresolved results are not an all-clear; see retrieval rules below |
 | Architecture and business navigation | Understand Anything `understand*` skills, when available | Load only for unfamiliar systems or cross-module understanding; graph summaries require current-source corroboration |
 | Planning | `planning-and-task-breakdown` | Reuse tasks; do not introduce repeated approval checkpoints beyond effective policy |
-| Implementation | `trellis-before-dev`; incremental implementation methods | Small tested slices; no automatic commit or clean-worktree completion requirement |
+| Implementation | `openspec-apply-change` for authorized OpenSpec changes; verified incremental implementation otherwise | Small tested slices; no automatic commit or clean-worktree completion requirement |
 | Tests | `tdd`, language-specific TDD guidance | Confirm testing boundaries as required; use actual project fixtures and compatible language APIs |
 | Root-cause diagnosis | `diagnosing-bugs` | Original-symptom feedback loop, minimized reproduction, and regression evidence |
 | CI failure triage | [CI failure triage](ci-failure-triage.md), with `diagnosing-bugs` when needed | Find the first failing step and distinguish matching-runner evidence from local checks |
 | Bulk data change verification | `batch-data-change-verification`, when available | Preview scope, verify retry behavior, and reconcile actual writes under separate authorization |
 | Quality review | `code-review-and-quality` | Checklist only; no independent tool dispatch or implicit reviewer agents |
+| Multi-batch audit report maintenance | `code-audit-report-maintenance`, when available | Reconcile versioned file coverage and findings; formal tool selection stays with the review policy |
 | Security | Stack-appropriate security skill | Actual trust boundary and configured stack, not universal JWT/CSRF defaults |
-| Verification | Project `trellis-check`; adapted stack verification guidance | Module-scoped actual commands; preserve configured CI gates; no formatting writes during read-only review |
-| Delivery | Project finish-work skill | No implicit commit/archive; reuse valid evidence and disclose limitations |
+| Verification | Project verification guidance and a compatible host verification skill when available | Module-scoped actual commands; preserve configured CI gates; no formatting writes during read-only review |
+| Delivery | Project handoff requirements and this workflow's evidence gates | No implicit commit/archive; reuse valid evidence and disclose limitations |
 | Delivery document synchronization | `project-delivery-docs`, when available | Only requested or already-required deliverables; existing directory conventions and code/evidence-based status |
 | Nacos release configuration preflight | Project `nacos-release-preflight`, when available | Read-only scoped environment comparison; no implicit config writes/publication or business-readiness claim |
 | Author/period Git work report | `git-work-report`, when available | Explicit identity, ref, timezone/date basis; local read-only evidence, no deployment inference or implicit publication |
@@ -38,9 +39,9 @@ affect this task; filling templates is separate work.
 For overlay styling, BPM status or configuration-source diagnosis, consult
 [runtime-diagnosis.md](runtime-diagnosis.md) only when that specific symptom applies.
 
-Choose no more than the applicable per-stage skill budget. With this router and
-one project skill active, add at most one specialist under the default budget.
-Move to the next stage rather than recursively loading all referenced skills.
+Select only skills needed for the current stage, including all applicable
+mandatory workflows. Reassess the selection when the stage changes; do not
+recursively load every referenced skill. Honor explicit project and host rules.
 
 For Java services, language/security/TDD skills provide techniques, while actual
 source level, Spring version, persistence stack, and project test annotations
@@ -56,6 +57,9 @@ code is not automatically preferable to independent product-line delivery.
 Use CodeGraph as the default source/relationship retrieval tool and Understand
 Anything (UA) for on-demand architecture or business navigation. These are roles,
 not bundled dependencies, mandatory calls for every edit, or permission to install.
+
+When explicitly asked to refresh, rebuild or diagnose the indexes themselves,
+use [code-index-maintenance.md](code-index-maintenance.md).
 
 - Identify actual stack, repository roots and verification commands from project
   files. Read known files directly; local prose/style changes need no full graph
@@ -94,6 +98,17 @@ and verification path. Report source facts separately from inferred relationship
 and unresolved gaps; broaden only when new evidence warrants it.
 
 ## Known Compatibility Traps
+
+For overlapping plan, review, or release skills, resolve the concrete installed
+entrypoint (path or unambiguous host identifier) before invoking it. A matching
+frontmatter name alone does not identify the implementation. Respect an explicit
+project or user selection and verify that its operations fit the effective policy.
+
+| Intent | Routing decision |
+| --- | --- |
+| Formal code review | Use [the formal review chain](review-toolchain.md). Treat generic `code-review` Spec/Standards axes as checklist methods. Select a concrete gstack review only at the compatible final fallback. |
+| Plan review | Use the project-selected planning workflow or evaluate scope, design, and risks within the engineering plan. Select an `autoplan` variant only after inspecting its actual delegation and decision behavior. |
+| Release preparation | Use the project's preflight and verification instructions. Prepare the handoff for the user's manual push. Apply separate authorization to any commit, PR, merge, or deployment. A ship workflow that cannot stop at the authorized boundary is unsuitable. |
 
 - `incremental-implementation` may require a commit per slice and an entirely
   committed worktree. Use its slicing methods, not that unauthorized lifecycle.

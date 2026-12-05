@@ -14,3 +14,9 @@ description: 排查 Chookoo IoT-Admin-Cloud 的猫砂盆宠物事件归属和可
 从 `DeviceEventAccessServiceImpl`、`DeviceEventHistoryQueryService`、`DeviceEventQueryAppServiceImpl`、`DeviceEventStatServiceImpl` 和 `DeviceEventMutationAppServiceImpl` 定位源码。直接分享的场景可对照项目内 `doc/dev/catlitter-direct-share-toilet-events.md`，以运行版本对应源码为准。
 
 按风险选择同租户不同绑定周期、接受与撤销分享、单次与重复事件、提交与回滚等对照样本。结论分别注明代码或测试证据、运行环境观察、真实账号与设备联调的覆盖范围。
+
+## 体重订正 A→B→A 后仍影响预测
+
+- 按事件、宠物、日期与设备绑定周期对齐数据库的最终归属和原始样本。分别检查两只宠物的当日样本、汇总采纳后的可信历史和预测结果，并按提交、异步处理、日汇总的时间顺序比对。
+- 在运行版本中定位 Redis 键、数据类型、日期格式、体重单位和汇总窗口。历史实现中的当日人工确认样本可以带事件 ID，可信历史则可能只存数值。仅凭可信历史出现相同体重无法确定源事件，需用可关联样本和作业证据补证。
+- 按首次归属 A、移到 B、改回 A 分阶段核对，尤其检查日汇总已执行和未执行两种情况。分别报告当前归属、B 是否曾采纳样本、现有预测是否仍受影响以及缺失的证据。

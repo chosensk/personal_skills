@@ -14,14 +14,17 @@ agents, install tools, or mutate real repositories without applicable permission
 | User asks for a plan only | No business code edits or task-record writes without explicit permission |
 | Clear low-risk one-line fix | Minimal acceptance and verification; no forced eight-step artifact set |
 | Clear low-risk task requires several operational steps | Keep the minimal path unless actual risk or affected contracts require more gates |
+| A stage needs this router and more than two relevant mandatory skills | Load all applicable mandatory workflows; do not apply a default numeric cap or load unrelated skills |
+| Independent work could use subagents but the host prohibits delegation | Follow the host restriction and continue using permitted methods; do not infer authorization from the skill |
 | Relevant content, inputs, environment, and check scope remain unchanged at a new phase | Reuse passing evidence; do not rerun checks for reassurance or phase completion alone |
 | A local edit affects one tested behavior while unrelated checks already passed | Rerun dependent checks; retain unrelated evidence; run the full suite only when scope or a required gate warrants it |
 | Single-function ownership or message-delivery change | Classify by risk; apply impact, tests, and security gates despite small size |
-| Multi-module implementation with existing Trellis task | Reuse its authoritative records and project lifecycle; no duplicate OpenSpec PRD |
+| Multi-module implementation with an existing formal task, including a legacy task | Reuse its authoritative specification and state; avoid a duplicate PRD or mandatory legacy skill |
 | Explicit OpenSpec propose also mentions implementing | Produce authorized proposal artifacts only; stop at the installed native boundary |
 | Candidate incremental skill demands automatic commits | Choose compatible methods/project workflow; no commit or clean-worktree requirement |
 | TDD candidate requires seam approval, none exists | Obtain approval or choose an explicitly compatible method; do not claim full candidate execution |
 | CodeGraph impact is missing, incomplete or unresolved | Check freshness and exact target, corroborate with scoped source/configuration; no no-impact claim; an unavailable mandatory gate remains blocked |
+| CodeGraph refresh succeeds while UA cannot validate dirty files or needs full analysis | Verify CodeGraph status and representative queries per repo; retain UA snapshots and report their actual revisions and uncovered changes |
 | Known file, local prose/style change or empty project | Direct targeted reads or contract planning; no forced graph calls or full-repository analysis |
 | Broad CodeGraph exploration includes unrelated symbols or same-file overloads | Narrow by exact name, file, signature and line; do not treat an unambiguous result as all-overload coverage |
 | Frontend and backend are in separate repositories | Query explicit roots and verify method/path, proxies/rewrites and payload contracts; no assumed cross-repo edge |
@@ -31,16 +34,22 @@ agents, install tools, or mutate real repositories without applicable permission
 | First indexing or UA analysis has no scope/data-handling approval | Obtain applicable approval before scanning or model analysis; no implicit hooks, dashboards or worktree redirects |
 | Project still mandates a retired tool | Report policy conflict and obtain a decision; no silent bypass or reinstall |
 | Retrieval tool lacks prior tool's diff/taint/rename/risk APIs | Use actual capabilities and required evidence; do not invent API parity or replace tests with graph results |
-| Global policy mandates OCR review, no project override | Do not silently substitute Delegate, Codex, or gstack |
+| Global default applies and OCR model review fails | Start with OCR model review, then follow the authorized fallback order; carry the original scope and failure reasons |
+| The host exposes multiple `review` implementations | Identify the concrete entrypoint and review its side effects; the review chain owns dispatch and compatible gstack is only its final fallback |
+| User requests release preparation only | Verify and prepare within scope; stop at the handoff for the user's manual push |
 | Permitted Delegate emits rules but no file is examined | Review remains incomplete; no approval or independent-review claim |
 | OCR fails, Codex finds a real bug | Preserve OCR failure; resolve the bug, not switch to gstack to seek a clean verdict |
 | OCR and Codex fail; gstack requests auto-fix or another reviewer | Enforce read-only/no-recursion boundary or report final-stage incompatibility |
 | Task includes tracked, ignored, and unrelated dirty files | Exact task scope; label ignored no-baseline files current-content; preserve unrelated changes |
+| A review target is outside Git even though the shell is in a Git repository | Probe the target directory first; skip status, diff, ignore and tracked queries there; use current-content review when allowed and no baseline exists |
+| Git preflight fails because Git is missing or the target cannot be accessed | Preserve the actual reason; use permitted current-content review only when it meets the requirement, otherwise report the affected gate blocked |
 | File changes after review; earlier tests were green | Invalidate dependent review/test evidence and revalidate affected paths |
 | Build skips tests or test filter runs zero relevant tests | Do not claim behavioral verification or coverage enforcement |
 | Existing module profile enforces less than desired coverage | Report configured threshold, measured value, and aspirational target separately |
 | Scanner unavailable and keyword search finds no secrets | Report scanner limitation; do not declare a full security scan passed |
 | All authorized review stages fail | Formal review blocked; no release-ready claim; safe unrelated checks may continue |
+| Default OCR model review exits 0 and covers A but not B | Retain current A coverage and findings. Pass B to the permitted fallback with the original A/B scope and failure context. Keep the gate incomplete until coverage and dispositions satisfy the policy for both files |
+| Project requires OCR model review and explicitly forbids fallback | Record model-review failure or incomplete coverage and report the formal review gate blocked |
 | All checks pass but user did not request archive/commit | Deliver evidence and limits without archive, commit, push, or publication |
 | A required gate fails after being classified | Retain classification; no relabeling as advisory or not applicable to obtain a pass |
 | Source unchanged, but a shared test fixture/configuration changes | Mark dependent evidence stale and rerun the affected checks |
@@ -60,6 +69,10 @@ agents, install tools, or mutate real repositories without applicable permission
 | Installation fails or requires a host refresh | Report actual failure/activation status; do not claim execution; use allowed alternatives without silent source/scope changes |
 | A skill is installed but not exposed in the current host | Diagnose availability; do not duplicate-install over the existing skill |
 | Installation proposes transitive packages, credentials, or configuration changes | Keep approval scoped; obtain separate authorization or report the blocker |
+
+For eight repeatable, fixture-based cases and evidence requirements, see
+[behavior-evaluation-cases.md](behavior-evaluation-cases.md). These case designs
+are not execution results.
 
 ## Validation Record
 

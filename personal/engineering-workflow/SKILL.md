@@ -8,6 +8,19 @@ description: "Coordinate cross-module or high-risk software development, or an e
 Own orchestration and completion gates, not every engineering technique. Reuse
 project conventions and focused skills; do not create a second workflow system.
 
+## Responsibilities And One Task Record
+
+Subject to higher-priority system/developer instructions and host restrictions,
+global/project rules govern authorization, task classification and formal-review
+policy. This skill coordinates stages and evidence; specialist skills supply domain
+methods without changing permissions or dispatching a second review chain. Actual
+runtime controls and host capabilities determine which operations can execute.
+
+Reuse the existing authoritative task/specification. Intent, acceptance/design,
+plan and evidence may be sections of that one record, not separate mandatory
+files. A low-risk edit can use its final response where policy permits; read-only
+work does not create records without authorization.
+
 ## Establish Scope Before Action
 
 1. Read applicable instructions and linked project rules. Host restrictions and
@@ -39,9 +52,10 @@ and evidence-reuse rules in [gate-evidence.md](references/gate-evidence.md).
 ## Route Skills Without Importing Conflicting Workflows
 
 Read [skill-routing.md](references/skill-routing.md) when selecting specialized
-skills. Load only stage-relevant instructions; respect a project's stage limit
-(use at most three active skills per stage when none is specified). This router
-counts toward that limit. An audit subject is not an activated workflow.
+skills. Load only the instructions needed for the current stage; include every
+applicable mandatory workflow, and respect explicit project and platform rules.
+Reassess the selection when the stage changes. An audit subject is not an
+activated workflow.
 
 Prefer project skills, then a single suitable user-level version. Read a selected
 skill before use. Check host/tool availability instead of assuming a file on disk
@@ -67,8 +81,10 @@ workflow's authorization boundary, particularly OpenSpec propose/apply.
   before implementation. Resolve material ambiguity rather than guessing.
 - Existing in-scope implementation authorization survives ordinary checkpoints;
   scope/contract changes and dangerous operations require the applicable approval.
-- Work sequentially by default. No implicit subagents, branches, worktrees,
-  commits, pushes, PRs, merges, archives, or production calls.
+- Choose sequential or delegated work according to the task, user instructions,
+  project rules, and host capabilities. Preserve any explicit delegation limits.
+- Branches, worktrees, commits, pushes, PRs, merges, archives, and production
+  calls require their applicable authorization; task completion alone is not it.
 - Test and assess security throughout implementation, not only at the end.
 - Review dispatch has one owner. A findings checklist cannot launch another
   review chain. Carry failure state and scope through every permitted fallback.
@@ -92,5 +108,6 @@ completion alone is not release authorization. These instructions are not CI
 enforcement; use existing CLI/CI gates without silently installing new ones.
 
 For maintenance, use [validation-scenarios.md](references/validation-scenarios.md)
-to exercise routing, permissions, evidence, and fallback behavior. Structural
-validation alone cannot demonstrate behavioral compliance.
+and the [behavior evaluation cases](references/behavior-evaluation-cases.md) to
+exercise routing, permissions, evidence, and fallback behavior. Case definitions,
+manual walkthroughs, and structural checks do not establish live agent behavior.

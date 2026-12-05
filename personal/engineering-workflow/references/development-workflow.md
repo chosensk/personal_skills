@@ -14,7 +14,8 @@ Read existing specifications and actual implementation before drafting. Capture
 What, Constraints, Acceptance Criteria, Module Boundaries, MUST/MUST NOT,
 observable contracts, and non-goals. Separate observations from assumptions.
 
-Use the existing OpenSpec/Trellis system. If none exists, follow project policy
+Use the existing authoritative task record, including a legacy record when
+applicable. If no record exists, follow project policy
 for choosing one; without a required system, use one compact task document in an
 agreed project location. Do not initialize tools as a side effect. Do not write
 records for read-only discussion/research/planning requests unless explicitly
