@@ -18,7 +18,7 @@ affect this task; filling templates is separate work.
 | Clarification | Available `grill-me` or `grill-with-docs`; objective-based clarification when unavailable | Only material questions; documentation writes and invoked tools must be permitted |
 | Specifications | Existing authoritative specification; `openspec-propose` where the project adopts OpenSpec | One authority; honor the installed propose skill's planning boundary |
 | Code retrieval and impact | CodeGraph MCP or CLI, when available | Check freshness, exact file/signature and affected callers; unresolved results are not an all-clear; see retrieval rules below |
-| Architecture and business navigation | Understand Anything `understand*` skills, when available | Load only for unfamiliar systems or cross-module understanding; graph summaries require current-source corroboration |
+| Architecture and business navigation | Current source, tests and effective configuration; deeper graph tools such as GitNexus only when available and needed | Retired retrieval tools stay retired; any graph summary requires current-source corroboration |
 | Planning | `planning-and-task-breakdown` | Reuse tasks; do not introduce repeated approval checkpoints beyond effective policy |
 | Implementation | `openspec-apply-change` for authorized OpenSpec changes; verified incremental implementation otherwise | Small tested slices; no automatic commit or clean-worktree completion requirement |
 | Tests | `tdd`, language-specific TDD guidance | Confirm testing boundaries as required; use actual project fixtures and compatible language APIs |
@@ -52,11 +52,14 @@ Generated domain skills are navigation aids, not authoritative product-boundary
 or quality rules. Reuse helpers only within allowed ownership boundaries; shared
 code is not automatically preferable to independent product-line delivery.
 
-## Understand Anything + CodeGraph Retrieval
+## Code Retrieval Rules
 
-Use CodeGraph as the default source/relationship retrieval tool and Understand
-Anything (UA) for on-demand architecture or business navigation. These are roles,
-not bundled dependencies, mandatory calls for every edit, or permission to install.
+Use CodeGraph as the default source/relationship retrieval tool. Architecture and
+business navigation come from current source, tests and effective configuration;
+deeper graph analysis (cross-repository, control/data dependence, API impact,
+change-set review) uses tools such as GitNexus only when available and needed.
+These are roles, not bundled dependencies, mandatory calls for every edit, or
+permission to install.
 
 When explicitly asked to refresh, rebuild or diagnose the indexes themselves,
 use [code-index-maintenance.md](code-index-maintenance.md).
@@ -78,14 +81,16 @@ use [code-index-maintenance.md](code-index-maintenance.md).
 - Across HTTP, messaging, DI, SQL or repository boundaries, check endpoints and
   rewrites, producers/consumers, actual implementations, mapper statements and
   payload contracts as applicable. Expand only through task-relevant boundaries.
-- Read UA subgraphs only when useful. Check analyzed revision and working-tree
-  changes, including staged, unstaged and untracked files; a matching commit alone
-  is insufficient. Treat stale summaries as historical candidates, not current facts.
-- First/full UA semantic analysis needs explicit scope, exclusions and model data
-  handling approval, plus actual host capabilities. Missing subagent dispatch is
-  a reported limitation, not permission to install orchestration or claim a full
-  pipeline ran. No implicit hooks, dashboards, output-root/worktree redirects or
-  additional model calls outside the approved analysis.
+- Retired retrieval tools stay retired unless the user explicitly reactivates them.
+  An older graph, diagram or summary is a historical candidate, never a current
+  fact; a matching commit alone is insufficient when staged, unstaged or untracked
+  changes exist.
+- First indexing, full rebuilds and any model-backed semantic analysis need explicit
+  scope, exclusions and data-handling approval, plus actual host capabilities.
+  Missing subagent dispatch is a reported limitation, not permission to install
+  orchestration or claim a full pipeline ran. No implicit hooks, dashboards,
+  output-root/worktree redirects or additional model calls outside the approved
+  analysis.
 - If no usable index/tool exists, report the gap and use scoped source search where
   policy permits. An unavailable mandatory tool/evidence gate remains blocked;
   project-specific conflicts require an explicit decision, not silent bypass or

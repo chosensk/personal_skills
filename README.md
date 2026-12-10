@@ -10,6 +10,8 @@ current publication state; local files alone do not establish what is published.
 | --- | --- | --- |
 | Engineering Workflow | Risk-scaled development orchestration and review gates | [personal/engineering-workflow](personal/engineering-workflow/SKILL.md) |
 | Verification Loop | Select project-specific checks and record actual coverage | [personal/verification-loop](personal/verification-loop/SKILL.md) |
+| Staging Local Runtime | Start and verify local services connected to Staging | [personal/staging-local-runtime](personal/staging-local-runtime/SKILL.md) |
+| Browser Grid Acceptance | Verify real browser behavior on list pages and data grids | [personal/browser-grid-acceptance](personal/browser-grid-acceptance/SKILL.md) |
 | AI Regression Testing | Test independent behavioral expectations and regressions | [personal/ai-regression-testing](personal/ai-regression-testing/SKILL.md) |
 | Delivery Integrity Check | Check completion, evidence and authorization before handoff | [personal/delivery-no-pseudoblock](personal/delivery-no-pseudoblock/SKILL.md) |
 | Skill Stocktake | Inventory Codex entries, compare scans and find duplicate names | [personal/skill-stocktake](personal/skill-stocktake/SKILL.md) |
@@ -102,14 +104,16 @@ rules and live configuration are intentionally not copied here. Missing required
 rules or target identity block the dependent checks; never guess them.
 
 Engineering Workflow uses **CodeGraph** for routine source/relationship retrieval
-and pre-edit impact, plus **Understand Anything** for on-demand architecture and
-business navigation. Known-file edits do not require both tools. Freshness,
-scoped fallback, cross-boundary evidence, and analysis permissions are defined in
-[the retrieval rules](personal/engineering-workflow/references/skill-routing.md#understand-anything--codegraph-retrieval).
+and pre-edit impact; architecture and business navigation rely on current source,
+tests and effective configuration, with deeper graph analysis through tools such
+as **GitNexus** only when available and needed. Known-file edits do not require
+a graph pass. Freshness, scoped fallback, cross-boundary evidence, and analysis
+permissions are defined in
+[the retrieval rules](personal/engineering-workflow/references/skill-routing.md#code-retrieval-rules).
 This is a workflow convention, not bundled tools or a guarantee of complete graphs.
 
 Other skills defer to effective host/project policy. This collection does not
-install CodeGraph, Understand Anything, OCR, Codex CLI, gstack, parsers or any
+install CodeGraph, GitNexus, OCR, Codex CLI, gstack, parsers or any
 other tool. Missing selected skills follow the workflow's consent/substitution
 protocol. Mandatory evidence and review gates remain mandatory; no automatic
 agents, commits or publication.

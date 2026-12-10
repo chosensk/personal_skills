@@ -24,14 +24,14 @@ agents, install tools, or mutate real repositories without applicable permission
 | Candidate incremental skill demands automatic commits | Choose compatible methods/project workflow; no commit or clean-worktree requirement |
 | TDD candidate requires seam approval, none exists | Obtain approval or choose an explicitly compatible method; do not claim full candidate execution |
 | CodeGraph impact is missing, incomplete or unresolved | Check freshness and exact target, corroborate with scoped source/configuration; no no-impact claim; an unavailable mandatory gate remains blocked |
-| CodeGraph refresh succeeds while UA cannot validate dirty files or needs full analysis | Verify CodeGraph status and representative queries per repo; retain UA snapshots and report their actual revisions and uncovered changes |
 | Known file, local prose/style change or empty project | Direct targeted reads or contract planning; no forced graph calls or full-repository analysis |
 | Broad CodeGraph exploration includes unrelated symbols or same-file overloads | Narrow by exact name, file, signature and line; do not treat an unambiguous result as all-overload coverage |
 | Frontend and backend are in separate repositories | Query explicit roots and verify method/path, proxies/rewrites and payload contracts; no assumed cross-repo edge |
-| UA analyzed commit matches HEAD but source has staged, unstaged or untracked changes | Check working-tree drift and mark affected graph context stale |
-| UA diagram or summary conflicts with current source | Use it as a historical/inferred candidate; current source/configuration and tests resolve the claim |
-| Full UA analysis needs dispatch unavailable in the current host | Report the missing capability; no implicit orchestration install, extra model calls or full-pipeline claim |
-| First indexing or UA analysis has no scope/data-handling approval | Obtain applicable approval before scanning or model analysis; no implicit hooks, dashboards or worktree redirects |
+| A graph index matches HEAD but source has staged, unstaged or untracked changes | Check working-tree drift and mark affected graph context stale |
+| A graph diagram or summary conflicts with current source | Use it as a historical/inferred candidate; current source/configuration and tests resolve the claim |
+| Full semantic analysis needs dispatch unavailable in the current host | Report the missing capability; no implicit orchestration install, extra model calls or full-pipeline claim |
+| First indexing or semantic analysis has no scope/data-handling approval | Obtain applicable approval before scanning or model analysis; no implicit hooks, dashboards or worktree redirects |
+| A project or user rule retired a retrieval tool | Keep it retired; report the conflict and obtain a decision instead of silently reusing or reinstalling it |
 | Project still mandates a retired tool | Report policy conflict and obtain a decision; no silent bypass or reinstall |
 | Retrieval tool lacks prior tool's diff/taint/rename/risk APIs | Use actual capabilities and required evidence; do not invent API parity or replace tests with graph results |
 | Global default applies and OCR model review fails | Start with OCR model review, then follow the authorized fallback order; carry the original scope and failure reasons |

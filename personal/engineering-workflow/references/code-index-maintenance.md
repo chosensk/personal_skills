@@ -1,4 +1,4 @@
-# CodeGraph And Understand Anything Index Maintenance
+# CodeGraph And GitNexus Index Maintenance
 
 Use when the task is to maintain the indexes themselves. Handle each requested
 repository and tool separately.
@@ -18,18 +18,16 @@ scope.
    pending files and parser errors. Query representative symbols in each repo,
    including a known changed or untracked symbol when the requested snapshot
    includes it and the tool supports indexing it.
-3. For Understand Anything (UA), compare graph metadata and analyzed revision with
-   the intended snapshot. Use the installed incremental planner to determine
-   whether to skip, update a subset or run full semantic analysis. A successful
-   plan is preparation. Verify that analysis and saving completed, the new
-   metadata identifies the correct snapshot, and representative coverage matches
-   current source. Check graph structure separately.
-4. If a commit-based UA validator cannot accept relevant worktree edits, retain
-   the last valid graph, mark its freshness, and report the uncovered changes.
-   When full analysis is required but cannot complete, keep the previous graph
-   available and record the specific missing stage. Preserve user changes and
-   obtain applicable authorization for hooks, changed exclusions, new model data
-   transfers and other side effects.
+3. For GitNexus, run `gitnexus list` first: an unregistered `.gitnexus` folder is
+   invisible to the MCP server, so queries return nothing. Read the `staleness`
+   and `lastCommit` values returned by `status` or graph queries; re-analyze only
+   when `behind` or `diverged`. An existing index can be registered without
+   re-analysis with `gitnexus index <path>`.
+4. `gitnexus analyze` is a heavy operation. Prefer `--index-only` to avoid writing
+   integration files into the repository and `--skip-fts` when keyword search is
+   not needed; confirm scope, exclusions and memory cost before a full run. Do
+   not mix a commit-based snapshot with worktree edits: export the intended commit
+   (for example `git archive`) and analyze that copy instead.
 
 Report the intended and actual snapshot, method, status checks and symbol
 lookups for every tool/repository pair. A valid graph file can still describe an

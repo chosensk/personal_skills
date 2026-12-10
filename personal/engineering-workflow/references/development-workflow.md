@@ -41,9 +41,9 @@ are reflected in acceptance, not only in conversation history.
 ## 3. Analyze Impact And Establish A Baseline
 
 Trace callers, affected consumers, storage, messages, ownership/tenant boundaries,
-and failure paths. Follow [retrieval rules](skill-routing.md#understand-anything--codegraph-retrieval):
-CodeGraph for current source relationships and pre-edit impact, Understand Anything
-for on-demand architecture navigation. Preserve project-specific evidence gates;
+and failure paths. Follow [retrieval rules](skill-routing.md#code-retrieval-rules):
+CodeGraph for current source relationships and pre-edit impact; deeper graph tools
+such as GitNexus only when available and needed. Preserve project-specific evidence gates;
 check freshness and corroborate unresolved relationships. Report high-risk impact
 before editing without assuming any tool exposes standardized risk labels or
 complete runtime flows. Unavailable mandatory tooling blocks its dependent gate.

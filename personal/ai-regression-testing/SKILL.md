@@ -11,7 +11,7 @@ Testing patterns for AI-assisted development. A shared assumption can affect imp
 
 ## When to Activate
 
-- AI agent (Codex, Cursor, Codex) has modified API routes or backend logic
+- AI agent (Codex or Cursor) has modified API routes or backend logic
 - A bug was found and fixed — need to prevent re-introduction
 - Project has a sandbox/mock mode that can be leveraged for DB-free testing
 - Running `/bug-check` or similar review commands after code changes
@@ -37,13 +37,13 @@ Fix 2: Added it to SELECT query
   → AI reviewed Fix 1 but didn't catch the SELECT issue
 
 Fix 3: Changed to SELECT *
-  → Fixed production path, forgot sandbox path
-  → AI reviewed and missed it AGAIN (4th occurrence)
+  → Fixed the production path, while the sandbox response still omitted the field
+  → Review did not compare the response shapes across both paths
 
-Fix 4: Test caught it instantly on first run PASS:
+Fix 4: A regression test caught the sandbox mismatch on its first run:
 ```
 
-This example illustrates a sandbox/production path mismatch; it does not establish a general frequency ranking.
+This example illustrates a sandbox/production path mismatch caught by a regression test after several fix attempts. It does not establish a general frequency ranking.
 
 ## Sandbox-Mode API Testing
 
@@ -155,8 +155,8 @@ describe("GET /api/user/profile", () => {
     }
   });
 
-  // Regression test — this exact bug was introduced by AI 4 times
-  it("notification_settings is not undefined (BUG-R1 regression)", async () => {
+  // Regression test for the missing-field bug described above
+  it("notification_settings follows its nullable contract (BUG-R1 regression)", async () => {
     const req = createTestRequest("/api/user/profile");
     const res = await GET(req);
     const { json } = await parseResponse(res);
@@ -164,6 +164,9 @@ describe("GET /api/user/profile", () => {
     expect("notification_settings" in json.data).toBe(true);
     const ns = json.data.notification_settings;
     expect(ns === null || typeof ns === "object").toBe(true);
+    if (ns !== null) {
+      expect(ns).toEqual({ email: expect.any(Boolean), push: expect.any(Boolean) });
+    }
   });
 });
 ```
@@ -249,7 +252,7 @@ User: "バグチェックして" (or "/bug-check")
 
 ### Pattern 1: Sandbox/Production Path Mismatch
 
-**Example frequency**: observed in 3 out of 4 regressions in the original example; not a general rate.
+This pattern appeared in the example above. The fix attempts are one incident, not independent regression samples.
 
 ```typescript
 // FAIL: AI adds field to production path only
@@ -329,21 +332,41 @@ const handleRemove = async (id: string) => {
   // If API fails, item is gone from UI but still in DB
 };
 
-// PASS: Capture previous state and rollback on failure
+// PASS: Reconcile from the server after failure so concurrent successes remain removed
 const handleRemove = async (id: string) => {
-  const prevItems = [...items];
   setItems(prev => prev.filter(i => i.id !== id));
   try {
     const res = await fetch(`/api/items/${id}`, { method: "DELETE" });
     if (!res.ok) throw new Error("API error");
-  } catch {
-    setItems(prevItems);  // Rollback
-    alert("削除に失敗しました");
+  } catch (deleteError) {
+    try {
+      const res = await fetch("/api/items");
+      if (!res.ok) throw new Error("List request failed");
+      setItems(await res.json());
+      setError("Delete failed; the list was refreshed from the server");
+      reportErrors({ deleteError });
+    } catch (reconcileError) {
+      setError("Delete failed and the current list could not be confirmed");
+      reportErrors({ deleteError, reconcileError });
+    }
   }
 };
 ```
 
+Here, `setError` updates the page's visible error state and `reportErrors`
+stands for the project's error-reporting mechanism. Replace both with the
+application's actual interfaces.
+
+When reconciling by request, ensure the collection response is parsed into the
+same item shape expected by the UI. If both the mutation and reconciliation
+fail, retain the failure state and report it as unresolved. If the product
+contract requires an immediate optimistic rollback, restore only the failed
+item against current state rather than replacing the entire collection with a
+stale snapshot.
+
 ## Strategy: Test Where Bugs Were Found
+
+When a UI regression depends on browser layout, settings surviving a refresh, or keyboard focus, reproduce it on the actual page in a browser. Record what the component test asserted and what the browser run observed separately. If the page could not be exercised, mark that behavior unverified. For list and grid interactions, use `browser-grid-acceptance` when available.
 
 Don't aim for 100% coverage. Instead:
 
@@ -369,7 +392,7 @@ New high-risk behavior              → Add acceptance-based tests as warranted
 | SELECT clause omission | Assert all required fields in response |  High |
 | Error state leakage | Assert state cleanup on error |  Medium |
 | Missing rollback | Assert state restored on API failure |  Medium |
-| Type cast masking null | Assert field is not undefined |  Medium |
+| Type cast masking null | Assert presence separately, then validate nullability and value shape against the contract | Medium |
 
 ## DO / DON'T
 

@@ -44,3 +44,29 @@ Verify triggers, actual tool availability, authorization limits, origin and
 maintained source where relevant. Use usage counts only when the source and
 period are known. Explain the evidence and impact for each proposed change.
 An inventory or recommendation does not authorize installation or removal.
+
+## Cross-Agent Session Evidence
+
+Use this section only when the request asks for session-derived usage or skill
+opportunities. Session evidence supplements the skill inventory; it does not
+replace scanner results or host discovery checks.
+
+1. Limit the search to the requested agents and time window within existing
+   read permissions. Use the all-time index only for an explicit full-history
+   request. Record the effective filters and the time of the inventory.
+2. Apply the same filters to the index and local archives. Match records by
+   agent host and stable session ID. Count a session present in both sources
+   once in the combined total. Report per-source unique sessions, overlap and
+   raw file counts separately. If a source lacks stable IDs, report its
+   unmatched records separately and qualify the total. State which archives or
+   subagents were excluded and where access or indexing was incomplete.
+3. Treat search hits and titles as discovery clues. Read relevant user requests
+   and outcomes before identifying a repeated workflow. Exclude system probes,
+   automated maintenance and generated child work from user-demand counts, or
+   label their inclusion. A hit count is not proof of successful use or
+   prospective value.
+4. Classify evidence as a candidate to create, an existing skill to update, no
+   change, or insufficient evidence. Compare the candidate against maintained
+   skills and their actual scopes before recommending a new entrypoint. Cite
+   representative sessions and state the coverage limits. Do not copy private
+   session content into a skill; retain only the reusable method.
