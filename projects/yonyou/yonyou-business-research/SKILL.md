@@ -1,11 +1,11 @@
 ---
 name: yonyou-business-research
-description: 适用于采购价格调整单、应税外加与应税内含。调研用友 U8、YonSuite 或 YonBIP 的业务能力、单据关联、开放接口及扩展方案，判断标准功能能否满足业务需求并提出可验证的方案；不负责直接实施配置或数据修改。
+description: 适用于采购价格调整单、是否预估价、调价必填项、应税外加与应税内含。调研用友 U8、YonSuite 或 YonBIP 的业务能力、单据关联、开放接口及扩展方案，判断标准功能能否满足业务需求并提出可验证的方案；不负责直接实施配置或数据修改。
 ---
 
 # 用友业务调研与方案验证
 
-遇到采购调价、扣税类别或含税价反算问题，先读[价格调整单与计税口径](references/price-adjustment.md)。
+遇到采购调价、是否预估价、调价必填项、扣税类别或含税价反算问题，先读[价格调整单与计税口径](references/price-adjustment.md)。
 
 按需读取 [产品资料入口与单据关系案例](references/research-sources.md)，按实际产品选资料。
 

@@ -1,9 +1,11 @@
 ---
 name: yonbuilder-backend-script
-description: 适用于ObjectStore.postman 调价单弃审、自定义 OpenAPI。为用友 YonBuilder 编写、修改或排查后端规则链、触发器、API 脚本、YonQL 和开放接口调用；包括同一会话的后续修复、鉴权、接口报错、批量回调及联动删除。不用于一般 Java 后端开发。
+description: 适用于调价单 save#VALIDATE、extData.fromApi、ObjectStore.postman 弃审和自定义 OpenAPI。为用友 YonBuilder 编写、修改或排查后端规则链、触发器、API 脚本、YonQL 和开放接口调用；包括同一会话的后续修复、鉴权、接口报错、批量回调及联动删除。不用于一般 Java 后端开发。
 ---
 
 # YonBuilder 后端脚本开发与诊断
+
+遇到 FETK01 接口专用、手工保存拦截、save#VALIDATE 或 fromApi，先读[价格调整单保存前校验](references/price-save-validation.md)。
 
 遇到价格调整单弃审、cmdUnAudit 或 fetkPriceUnauditV1，先读[原厂弃审服务调用与验证](references/price-unaudit.md)。
 

@@ -27,3 +27,21 @@
 - [详情](https://open.yonyoucloud.com/#/doc-center/docDes/api?apiId=2417575423861325831&isOrigin=1&selectApiTab=open) 与[目录](https://open.yonyoucloud.com/#/doc-center/docDes/api?apiId=f239f3a942114a4e93ef8c4fa723e4d0&isOrigin=1&selectApiTab=open)分别查单据和来源行。
 - [标准审核](https://open.yonyoucloud.com/#/doc-center/docDes/api?apiId=1981517324375556099&isOrigin=1&selectApiTab=open) 注意无审批流前提。审核接口无已确认的反向弃审契约。
 - [增值税法实施条例第十六条](https://tianjin.chinatax.gov.cn/11200000000/0300/030004/03000418/20251231101843846.shtml) 可核对一般计税下合并定价的换算公式。
+
+## 富尔泰克新增页和租户 API 的字段对照（2026-12-14）
+
+选 FETK01 后打开“只看必填项”，横向滚动调价物料表至末列，再查适用组织。以下是本租户当日模板的 14 项，换租户、交易类型或模板要复查。
+
+| 区域 | 页面必填 | 接口处理 |
+| --- | --- | --- |
+| 表头 5 项 | 所属组织、调价日期、交易类型、业务类型、价格标识 | `organizationCode`、`vouchdate`、`bustype_code`、`businessType`、`priceFlag`，同步核对 `taxPriority` |
+| 调价物料 8 项 | 是否预估价、计价单位、无税单价、含税单价、币种、税目编码、税率、生效日期 | 每行写预估价、`productUnitCode`、确认口径单价、`currency_code`、`taxRateCode`、`taxRate`、`effectiveDate`。两价页面都带星，保存接口只需其一，另一价由用友计算 |
+| 适用组织 1 项 | 组织编码 | `applicableorganization[].organizationCode` |
+
+供应商、物料编码在 FETK 推送端另作必填。不要仅依赖页面星号生成 OpenAPI 校验。
+
+### 预估价字段怎么找
+
+公开保存文档未列此租户自定义项。登录本租户，进入 API 文档 → 价格调整单保存 → Body 参数 → 全部展开，按“是否预估价”查父级。在调价单列表用同名筛选项核对选项与编码，页面列名不可直接用作请求键。
+
+每个 `adjustpricedetail[]` 元素内增加 `"AdjustPriceDetailDefineCharacter":{"tz006":"1"}`。字符串 `"1"` 为是，`"2"` 为否。勿传布尔值、表头字段、页面扁平键 `AdjustPriceDetailDefineCharacter__tz006` 或历史详情的 `item190rc`。实测以真实单号回看列值为“是”。
