@@ -1,11 +1,11 @@
 ---
 name: fetk-yonyou-sync-diagnosis
-description: 适用于FETK01 价格调整单、预估价 tz006、接口专用校验、UNKNOWN、自动审核轮询与撤回。排查富尔泰克 FETK 与用友之间的档案、BOM、价格拉取或报价价格目录推送异常，包括未更新、任务跳过、失败、慢和结果不一致；不用于一般用友产品配置。
+description: 适用于 OA 报价端到端联调、FETK01 价格调整单、预估价 tz006、接口专用校验、UNKNOWN、自动审核轮询与撤回。排查富尔泰克 FETK 与用友之间的档案、BOM、价格拉取或报价价格目录推送异常，包括未更新、任务跳过、失败、慢和结果不一致；不用于一般用友产品配置。
 ---
 
 # FETK 用友同步故障诊断
 
-遇到 FETK01、预估价未生效、接口专用校验误拦、报价推送 UNKNOWN、审核延迟、目录校验或管理员撤回，先读[OA 报价端到端诊断](references/fetk01-quotation.md)。
+遇到 OA 报价联调、FETK01、预估价未生效、接口专用校验误拦、报价推送 UNKNOWN、审核延迟、目录校验或管理员撤回，先读[OA 报价端到端诊断](references/fetk01-quotation.md)。
 
 按需读取 [排查资料与脱敏案例](references/diagnosis.md)，用于定位源码、确认批次是否发布、判读报价回执。
 
