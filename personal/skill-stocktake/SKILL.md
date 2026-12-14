@@ -26,7 +26,7 @@ into an explicitly selected library while retaining their installed paths. For
 example, Magpie installations can use their local `library/skills` directory.
 Compare discovery to the host's available skills before assuming a disk entry
 can be invoked. A saved scan can be reused for added, changed and missing
-entrypoints across the same scan and link roots. It tracks entrypoint content only.
+entrypoints across the same scan and link roots. It tracks entrypoint content only. When comparing or syncing a skill, separately compare its relevant resource tree, including scripts, references and install-only files; preserve destination-only content unless separately authorized.
 Use paths without `..` components to preserve the spelling of installed aliases.
 If a root link changes target, start a new baseline for that root.
 If a previously present root is unavailable, comparison stops instead of

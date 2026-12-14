@@ -1,0 +1,29 @@
+# OA 报价 → FETK01 → 价格目录
+
+2026-12-13 富尔泰克真实联调。后端 bf127ec26、前端 4c7bec19c 可做历史定位，先确认当前分支与部署版本。有效证据可复用，权限、版本、配置及单据状态应实时复核。历史操作不授权新写入。
+
+## 开始前先分流
+
+- 旧 RPC save-price-catalog 直接写目录，历史纠错单独处理。新链路从 OA 财务台账或审批后开关进入 QuotationPriceSyncService → YonyouQuotationPriceCatalogGateway → `/rpc-api/erp/quotation/save-price-adjustment` → ErpQuotationPriceCatalogController → YonyouBomClient。不要用旧接口兜底。
+- 核对 OA、ERP、管理前端版本及全部就绪实例。查实际 Nacos、写应用、租户、组织、开关、单位映射和限流策略。切换步骤看 `docs/changes/supplier-quotation-approval.md` 的 FETK01 段落，核对 `sql/upgrade/supplier-quotation/price-adjustment-revoke-postgresql.sql` 是否已执行。发布或回滚前先停推并排查在途，版本回退不会撤销用友数据。
+- staging 曾连真实采购账套。可写联调前确认指定报价、测试价格、影响、清理授权与原目录基线。只读调研不发单。独立控制器联调与 OA 页面端到端分别报告。
+
+## 先查保存证据
+
+1. 以 tenant_id、oa_quotation.id/no、流程编号、推送时间交叉定位。界面流程编号、OA 内部报价号和用友实际单号是三种标识。审批通过 status=2 和 price_sync_status 独立。先查是否自动推送，避免重复点击。已撤回不改库复用。
+2. 查 erp_yonyou_api_call 的路径、时间、耗时及脱敏业务字段。网关前缀 /iuap-api-gateway。POST `/yonbip/cpu/cpu-adjust/bill/apisave` 一单多行。data.code 提交 OA 内部报价号，实际保存 infos[0].id 和 code，回写 price_adjustment_id/code。来源标记由 FETK01、租户、报价 ID、内部报价号按冒号拼接后取 SHA-256 前 32 位小写十六进制。核对 resubmitCheckKey 和备注前缀，禁止自行换键绕过幂等。
+3. HTTP 或外层 200 不保证业务成功。核对 count=1、sucessCount 或 successCount=1、failCount=0，两个成功计数同时出现须一致，计数按整数节点处理。失败看 messages、infos。逐行无序一一匹配物料、供应商、单位、币种、生效日、税率、确认价、扣税类别。quantityStart 的 0 和 0.0 均合法，字符串、缺失、非零需核对。价格精度/0.87 问题参见 yonyou-business-research 的价格调整单案例。单位按实际编码映射，PCS 在本租户为 12，不能猜“件”的编码。
+4. MDD 文档说明网关对成功回执按键缓存约一小时，之后仍有业务层防重。曾出现外层 200、明细失败，改报文同键仍返回相同错误，缓存命中仅为推测。超时、202、100004、结果不明时先查原单及目录，不能仅靠等一小时、换键或重发解决。确认全部未写入且无在途请求才可经 OA 核对入口恢复。部分写入禁止整单重发。
+
+## 保存成功但 UNKNOWN
+
+- 保存返回 status=0 可正常发生。详情 `/yonbip/PCC/priceChange/detail` 按实际 ID 查。核对 id、code、组织编码、bustype 内部 ID、完整 remark 和 status。真实 OA 验收只保存一次，首次详情为 0，第二次为 1 且 verifystate=2，自动回写 SUCCESS。该证据说明存在审核时间差，不能倒推所有历史 UNKNOWN 都是延迟。
+- 搜索 quotation_receipt_check、quotation_audit_check、quotation_detail_response、quotation_detail_unavailable、quotation_audit_exhausted。按单号、adjustmentId、时间及 callId 串联。PENDING_AUDIT（0 或 3）、NOT_VISIBLE、DETAIL_UNAVAILABLE 才继续轮询。立即查，然后依次等 1、2、3 秒，每轮只发一次详情，最多四轮。耗尽后保留关联进入人工核对。3 秒单轮请求超时、18 秒轮询预算不保证阻断慢响应体或审计写入。
+- SOURCE_MISMATCH 查完整备注，IDENTITY_MISMATCH 查单号、组织、类型；PRICE_MISMATCH、TAX_RATE_MISMATCH、TAX_TYPE_MISMATCH、TAX_CODE_MISMATCH、QUANTITY_MISMATCH 回到保存回执逐行检查。明确不符、鉴权错误、中断均不重复写入。审核和目录都核实后才可按权限人工确认。
+- 目录 `/yonbip/cpu/cpu-bi/api/apilist` 按 vpurchaseOrgId、vsrc_billcode、vaddType 查全分页。校验 vsrcBillCode、vadd_type=ysadjustprice、enable=1 及全部业务字段。历史客户端仅取首 20 行，大单需另核总数与分页。不能用同物料的其他来源替代。
+
+## 管理员撤回和验收
+
+系统维护 → 用友报价纠错 → 按 OA 内部完整报价号预检。核对版本与来源，确认整单范围。AdjustmentRevocationService 调用 fetkPriceUnauditV1，详情开立且目录清空后复核版本，再单次调用 `/yonbip/cpu/cpu-adjust/bill/apidelete`。详见 yonbuilder-backend-script 的价格弃审案例。删除后要求详情 _emptyResult=true 且无 ID/单号，来源目录为空，供应商物料目录回到原基线。查 oa_quotation_price_sync_review，成功为 REVOKED，保留审批历史并排除有效取价。REVOKING、REVOKE_UNKNOWN 仅做只读复核，禁止重复弃审删除。
+
+联调新建草稿时每行需物料资料。遇“无法安全生成上传标识”先核对安全上下文并刷新重开。审批待办只能经授权按实例和任务 ID 逐项移交，核对原办理人及审计。曾因接任管理员也是发起人而由流程规则自动通过，不能当作多人手工审批验证。不得索取他人密码、改库、改全局模型或默认为可移交。

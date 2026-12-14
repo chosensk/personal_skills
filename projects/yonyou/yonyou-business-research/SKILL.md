@@ -1,11 +1,15 @@
 ---
 name: yonyou-business-research
-description: 调研用友 U8、YonSuite 或 YonBIP 的业务能力、单据关联、开放接口及扩展方案，判断标准功能能否满足业务需求并提出可验证的方案；不负责直接实施配置或数据修改。
+description: 适用于采购价格调整单、应税外加与应税内含。调研用友 U8、YonSuite 或 YonBIP 的业务能力、单据关联、开放接口及扩展方案，判断标准功能能否满足业务需求并提出可验证的方案；不负责直接实施配置或数据修改。
 ---
 
 # 用友业务调研与方案验证
 
+遇到采购调价、扣税类别或含税价反算问题，先读[价格调整单与计税口径](references/price-adjustment.md)。
+
 按需读取 [产品资料入口与单据关系案例](references/research-sources.md)，按实际产品选资料。
+
+遇到 YonSuite 销售订单开立、删除、关闭、打开或跨单据本人操作限制，先查[状态与标准功能案例](references/yonsuite-order-lifecycle.md)。复用官方依据，区分业务目标、产品前提与租户现状。
 
 明确产品与具体版本、租户/账套、业务目标、操作入口、单据及期望结果；U8、YonSuite、YonBIP 和 YonBuilder 的概念与操作不可互相套用。用户未限定时，先从现有上下文和可用资料判断；影响结论的版本或对象无法确定时明确列为待确认。
 
