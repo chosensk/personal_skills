@@ -1,9 +1,13 @@
 ---
 name: fetk-yonyou-sync-diagnosis
-description: 适用于 OA 报价端到端联调、FETK01 价格调整单、预估价 tz006、接口专用校验、UNKNOWN、自动审核轮询与撤回。排查富尔泰克 FETK 与用友之间的档案、BOM、价格拉取或报价价格目录推送异常，包括未更新、任务跳过、失败、慢和结果不一致；不用于一般用友产品配置。
+description: "排查 FETK 与用友间的档案、BOM、价格拉取和 OA 报价推送链路。包括 FETK01 回执、tz006、UNKNOWN、审核轮询及撤回。排除一般租户配置。另排查报废出库 V5 诊断回执。FA008 分级、人员映射、跨实例防重、审核回写及弃审后 ERP 残留。"
 ---
 
 # FETK 用友同步故障诊断
+
+报废出库 V5 诊断、同步 401、Staging 缺日志，或 FA008 提交到 OA、分级异常、重复回写和弃审残留时，先查[真实发起及回写对账](references/scrap-diagnose.md)。
+
+按 `diagnosing-bugs` 以同一明细为线索，区分未触发、已发出无回执、远端成功本地未收敛。消息或定时任务中断才转 `async-integration-diagnosis`，已保存但自动审核规则不生效才转 `yonyou-config-permission`。未知结果先查远端，禁止盲重试。同一证据不往返转交，缺证时列出最小取证点。
 
 遇到 OA 报价联调、FETK01、预估价未生效、接口专用校验误拦、报价推送 UNKNOWN、审核延迟、目录校验或管理员撤回，先读[OA 报价端到端诊断](references/fetk01-quotation.md)。
 

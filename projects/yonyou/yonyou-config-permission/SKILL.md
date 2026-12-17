@@ -1,9 +1,15 @@
 ---
 name: yonyou-config-permission
-description: 适用于FETK01 保存后自动审核、隐藏交易类型、限制手工新增与价格中心授权。核查用友相关配置、同步开关、角色数据权限、单据规则和审批配置；定位实际生效范围并给出验证步骤，支持 FETK 集成配置，不直接发布配置或授权。
+description: "核实用友租户或 FETK 集成的当前配置、角色权限、交易类型和审批规则。适用 FETK01 隐藏、限制手工新增、自动审核与价格中心授权。核查 YonBuilder 凭据隔离、JwtCreate、集成总线连接及 API 授权。FA008 真实账套停流、审核授权及恢复。"
 ---
 
 # 用友配置与权限核查
+
+FA008 临时停流、batchaudit 授权和恢复时，先查[授权范围与回滚核对](references/credential-isolation.md)。
+
+判断自建实体、JWT 或 HTTP 连接能否托管密钥，以及如何撤销临时授权时，见[凭据隔离与临时授权](references/credential-isolation.md)。
+
+区分组织、角色、单据类型及手工/API 入口。在同一规则下比较应允许和应拒绝的身份。若规则确实命中而脚本报错，转 `yonbuilder-backend-script`；若 OA 推送缺少回执，转 `fetk-yonyou-sync-diagnosis`。返回证据和缺口，不直接改配置。同一证据不往返转交，缺证时列出最小取证点。仅用户点名时读取 `pstack-blast-radius`。
 
 涉及调价单交易类型、隐藏 FETK01、仅允许 API 新增、自动提交或自动审核、写应用授权时，读取[FETK01 配置和权限检查](references/fetk01-audit.md)。
 

@@ -1,9 +1,13 @@
 ---
 name: yonyou-business-research
-description: 适用于采购价格调整单、是否预估价、调价必填项、应税外加与应税内含。调研用友 U8、YonSuite 或 YonBIP 的业务能力、单据关联、开放接口及扩展方案，判断标准功能能否满足业务需求并提出可验证的方案；不负责直接实施配置或数据修改。
+description: "判断用友 U8、YonSuite、YonBIP 的标准能力能否满足业务条件，调研单据关系、调价、计税和接口可行性。当前租户权限核查另走配置专项。FA008 报废出库、isWfControlled、停流重存及外部 OA 分级可行性。"
 ---
 
 # 用友业务调研与方案验证
+
+报废出库按金额分级、停流后仍受控或退回重存时，先查[已验证路径和失败对照](references/scrap-approval.md)。
+
+先借鉴 `domain-modeling` 的反例法，写清业务对象、触发条件和反例。例如“前面的订单的领料未关闭，后续的订单不允许领料”，用前单已领完标准量但仍未关闭的样例验证。标准能力成立后，要查当前角色能否操作才转 `yonyou-config-permission`。只有明确需要扩展实现时才转 `yonbuilder-backend-script`。仅读取现有术语，未经授权不写术语表或决策记录。
 
 遇到采购调价、是否预估价、调价必填项、扣税类别或含税价反算问题，先读[价格调整单与计税口径](references/price-adjustment.md)。
 

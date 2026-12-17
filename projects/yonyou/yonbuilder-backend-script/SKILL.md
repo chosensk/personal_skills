@@ -1,9 +1,17 @@
 ---
 name: yonbuilder-backend-script
-description: 适用于调价单 save#VALIDATE、extData.fromApi、ObjectStore.postman 弃审和自定义 OpenAPI。为用友 YonBuilder 编写、修改或排查后端规则链、触发器、API 脚本、YonQL 和开放接口调用；包括同一会话的后续修复、鉴权、接口报错、批量回调及联动删除。不用于一般 Java 后端开发。
+description: "编写或排查用友 YonBuilder 规则链、触发器、YonQL、自定义 API 和批量回调。处理 save#VALIDATE、extData.fromApi、ObjectStore.postman 弃审、出库申请 batchsubmit、跨领域写入、extrequire、openLinkerPure 与集成流同步调用。排除普通 Java 开发与纯权限咨询。FA008 提交误报、保存扩展和人工绕过审核。"
 ---
 
 # YonBuilder 后端脚本开发与诊断
+
+原厂单据写自建实体、调度成功但提交提示未找到单据、跨应用调用或事务回滚时，先读[跨领域写入实测与失败对照](references/cross-domain-write.md)。
+
+出库申请列表提交未命中、batchsubmit 与 submit 映射、跨应用 YonQL 查不到实体，或 FA008 提交成功却报错、保存后仍受控、列表或详情抢审时，先查[提交、持久化与人工审核对照](references/scrap-submit.md)。
+
+openLinkerPure、发布卡在 93%、临时任务手动执行或调试收尾，见[集成流同步调用与发布排查](references/integration-flow.md)。
+
+有可执行脱敏样本时，先复现原失败，再用同一样本验证修复，再对照手工/API、字段缺失和非目标动作。用 `ai-regression-testing` 检查成功、拒绝及异常是否符合独立业务约定。平台未执行时只报告本地结果，权限差异交给 `yonyou-config-permission`。同一证据不往返转交，缺证时列出最小取证点。仅用户点名时读取 `pstack-tdd`。
 
 遇到 FETK01 接口专用、手工保存拦截、save#VALIDATE 或 fromApi，先读[价格调整单保存前校验](references/price-save-validation.md)。
 
